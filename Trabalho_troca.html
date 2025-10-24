@@ -1,0 +1,127 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Festas de Fim de Ano</title>
+    <style>
+
+        #botoes {
+            text-align: left;
+        }
+
+        /* Removendo a cor de fundo padrão e adicionando as classes */
+        /* body {
+            background-color:#FFDEAD; 
+        } */
+        
+        /* Nova classe para o fundo de Natal (Vermelho Claro) */
+        .fundo-natal {
+            background-color: #C45A5A; /* Light Salmon: Um vermelho claro suave */
+        }
+        
+        /* Nova classe para o fundo de Ano Novo (Bege/Branquinho) */
+        .fundo-anonovo {
+            background-color: #F5F0E4; /* Bege: Um tom de branquinho/bege claro */
+        }
+
+        .divisores {
+            display: none;
+        }
+
+        /* Estilo para o botão */
+        .botaon {
+            background-color: #8B0000; /* Azul vibrante */
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Transição suave para todas as propriedades */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+            background-image: cover;
+        }
+
+        .botaoa {
+            background-color: #FFD700; /* Azul vibrante */
+            color: white;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Transição suave para todas as propriedades */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+            background-image: cover;
+            }
+
+
+        /* Efeito ao passar o mouse */
+        .botao:hover {
+            background-color: #0056b3; /* Azul mais escuro */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2); /* Sombra mais forte */
+
+        }
+
+        p {font-size: 30px;}
+
+        h1 {font-size: 60px;}
+
+        h1#tnatal {color: #8B0000;}
+
+        h1#tano {color:#DAA520;}
+
+
+    </style>
+</head>
+<body class="fundo-natal"> <div id="botoes">
+        <button class="botaon" onclick="mostrarNatal()">Natal</button>
+        <button class="botaoa" onclick="mostrarAnoNovo()">Ano Novo</button>
+    </div>
+
+    <div id="conteudoNatal">
+        <h1 id="tnatal">Feliz Natal!</h1>
+        <p>Que esta época de festa traga muita paz, saúde e felicidade para você e sua família.<br>
+            Desejo um feliz e harmonioso natal a todos!</p>
+        <img src="natal.jpg" width="100%">
+    </div>
+
+    <div id="conteudoAnoNovo" class="divisores">
+        <h1 id="tano">Feliz Ano Novo!</h1>
+        <p>Deixe para trás tudo o que não deu certo e abra caminho para um ano novo cheio de sucesso e novas conquistas.</p>
+        <img src="anonovo.jpg" width="100%">
+    </div>
+
+</body>
+</html>
+
+<script>
+
+	var fundo  = document.getElementsByTagName ("body")[0]
+
+
+    function mostrarNatal() {
+        var natalDiv = document.getElementById("conteudoNatal");
+        var anonovoDiv = document.getElementById("conteudoAnoNovo");
+
+        natalDiv.classList.remove('divisores');
+        anonovoDiv.classList.add('divisores');
+        
+        // Mudar a cor de fundo para Vermelho Claro (Natal)
+        fundo.classList.remove('fundo-anonovo');
+        fundo.classList.add('fundo-natal');
+    }
+
+    function mostrarAnoNovo() {
+        var natalDiv = document.getElementById("conteudoNatal");
+        var anonovoDiv = document.getElementById("conteudoAnoNovo");
+
+        natalDiv.classList.add('divisores');
+        anonovoDiv.classList.remove('divisores');
+        
+        // Mudar a cor de fundo para Bege/Branquinho (Ano Novo)
+        fundo.classList.remove('fundo-natal');
+        fundo.classList.add('fundo-anonovo');
+    }
+</script>
